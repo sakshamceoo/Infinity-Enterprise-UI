@@ -1,6 +1,6 @@
-import { mail, projectBySlug, projects, relatedProjectsFor, sectorBySlug } from "./data";
+import { areasOfExecution, mail, projectBySlug, projects, relatedProjectsFor, sectorBySlug, tenderMail } from "./data";
 import LiquidField from "./LiquidField";
-import { ArrowLink, FinalCta } from "./chrome";
+import { ArrowLink, BrandLogo, FinalCta } from "./chrome";
 import { ProjectsShowcase, ProjectVisual } from "./projects";
 
 function Missing({ label }) {
@@ -258,15 +258,24 @@ export function AboutPage() {
 export function ContactPage() {
   return (
     <section className="cta cta-page">
-      <p className="kicker">Connect</p>
+      <div className="cta-logo">
+        <BrandLogo className="logo-plate" />
+      </div>
+      <p className="kicker">Tenders &amp; enquiries</p>
       <h1 className="display">
-        Let&apos;s build
+        Invite us
         <br />
-        what&apos;s next.
+        to tender.
       </h1>
-      <p className="lede">Partner with Infinity Enterprise India.</p>
-      <ArrowLink href={mail}>Start a conversation</ArrowLink>
-      <p className="contact-meta">connect@infinityenterprise.in · India</p>
+      <p className="lede">
+        Send the tender reference, bill of quantities or scope of work. We execute in {areasOfExecution.map((area) => area.name).join(" · ")}.
+      </p>
+      <div className="tender-actions is-row">
+        <ArrowLink href={tenderMail("Invitation to tender")}>Invite us to tender</ArrowLink>
+        <ArrowLink href={tenderMail("Request for capability statement")} className="is-ghost">Request a capability statement</ArrowLink>
+        <ArrowLink href={mail} className="is-ghost">General enquiry</ArrowLink>
+      </div>
+      <p className="contact-meta">kanishksingh562@gmail.com · India</p>
     </section>
   );
 }

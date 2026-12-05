@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { mail, sectors, siteName } from "./data";
+import { mail, sectors, siteName, tenderMail } from "./data";
 
 export function useRoute() {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -11,9 +11,24 @@ export function useRoute() {
   return hash.replace(/^#\/?/, "").split("/").filter(Boolean);
 }
 
-export function ArrowLink({ href, children, onClick }) {
+export function BrandLogo({ className = "", place = false, label = true }) {
   return (
-    <a className="arrow-link" href={href} onClick={onClick}>
+    <span className={`logo${className ? ` ${className}` : ""}`} role={label ? "img" : undefined} aria-label={label ? "Infinity Enterprises" : undefined}>
+      <img className="logo-loop" src="/brand/loop-champagne-v6.png" alt="" width="900" height="325" />
+      <span className="logo-word" aria-hidden="true">Infinity</span>
+      <span className="logo-sub" aria-hidden="true">
+        <i />
+        Enterprises
+        <i />
+      </span>
+      {place ? <span className="logo-place" aria-hidden="true">India</span> : null}
+    </span>
+  );
+}
+
+export function ArrowLink({ href, children, onClick, className = "" }) {
+  return (
+    <a className={`arrow-link${className ? ` ${className}` : ""}`} href={href} onClick={onClick}>
       {children}
       <span aria-hidden="true">→</span>
     </a>
@@ -98,7 +113,7 @@ export function Header() {
     const onScroll = () => {
       const hash = window.location.hash;
       const home = hash === "" || hash === "#" || hash === "#/";
-      setSolid(home ? window.scrollY > window.innerHeight * 0.82 : window.scrollY > 12);
+      setSolid(home ? window.scrollY > window.innerHeight * 0.82 : true);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -126,12 +141,9 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`site-header ${solid || menu ? "is-solid" : ""}`}>
+    <header className={`site-header ${solid || menu ? "is-solid" : "on-hero"}`}>
       <a className="brand" href="#/" aria-label={`${siteName} home`}>
-        Infinity
-        <br />
-        Enterprise
-        <span className="brand-place">India</span>
+        <BrandLogo className="logo-header" label={false} />
       </a>
       <nav className="desktop-nav" aria-label="Primary">
         <div className="nav-business">
@@ -190,10 +202,7 @@ export function Footer() {
       <div className="footer-top">
         <div>
           <p className="brand">
-            Infinity
-            <br />
-            Enterprise
-            <span className="brand-place">India</span>
+            <BrandLogo className="logo-footer" />
           </p>
           <p className="footer-line">
             One enterprise.
@@ -219,7 +228,7 @@ export function Footer() {
           </div>
           <div>
             <p className="kicker">Connect</p>
-            <a href={mail}>connect@infinityenterprise.in</a>
+            <a href={mail}>kanishksingh562@gmail.com</a>
             <p>India</p>
           </div>
         </div>
@@ -235,13 +244,16 @@ export function Footer() {
 export function FinalCta() {
   return (
     <section className="cta">
-      <p className="kicker">Partner with {siteName}</p>
+      <p className="kicker">Tenders, contracts and partnerships</p>
       <h2 className="display">
-        Let&apos;s build
+        Invite us
         <br />
-        what&apos;s next.
+        to tender.
       </h2>
-      <ArrowLink href={mail}>Start a conversation</ArrowLink>
+      <div className="tender-actions is-row">
+        <ArrowLink href={tenderMail("Invitation to tender")}>Invite us to tender</ArrowLink>
+        <ArrowLink href={tenderMail("Request for capability statement")} className="is-ghost">Request a capability statement</ArrowLink>
+      </div>
     </section>
   );
 }

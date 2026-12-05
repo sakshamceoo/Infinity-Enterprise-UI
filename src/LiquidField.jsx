@@ -65,8 +65,8 @@ void main() {
   float body = smoothstep(0.72, 0.34, field);
   float rim = smoothstep(0.58, 0.5, field) - smoothstep(0.5, 0.4, field);
 
-  vec3 obsidian = vec3(0.039, 0.039, 0.039);
-  vec3 warm = vec3(0.16, 0.14, 0.11);
+  vec3 obsidian = vec3(0.043, 0.239, 0.18);
+  vec3 warm = vec3(0.059, 0.478, 0.341);
   vec3 ivory = vec3(0.956, 0.945, 0.91);
   vec3 champagne = vec3(0.722, 0.608, 0.384);
 

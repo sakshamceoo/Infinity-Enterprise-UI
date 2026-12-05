@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { sectors } from "./data";
+import { areasOfExecution, placeholderFigures as P, sectors, tenderMail } from "./data";
 import { ProjectsShowcase } from "./projects";
 import DotField from "./DotField";
-import { ArrowLink, scrollToId } from "./chrome";
+import { ArrowLink, BrandLogo, scrollToId } from "./chrome";
 
 const visuals = {
   construction: "/assets/construction.webp",
@@ -24,9 +24,8 @@ function Morph() {
       <div className="hero-shade" />
       <DotField />
       <div className="morph-copy">
-        <h1 className="display">
-          Infinity Enterprise
-          <span className="name-place">India</span>
+        <h1 className="morph-title">
+          <BrandLogo className="logo-hero" place />
         </h1>
         <p>One enterprise. Infinite possibilities.</p>
       </div>
@@ -74,7 +73,6 @@ function BusinessUniverse() {
   const barRef = useRef(null);
   const indexRef = useRef(0);
   const lockRef = useRef(false);
-  const swipeRef = useRef(null);
   const [index, setIndex] = useState(0);
   const [leave, setLeave] = useState(null);
   const [direction, setDirection] = useState(1);
@@ -101,14 +99,6 @@ function BusinessUniverse() {
     setIndex(next);
     reveal(next);
     barRef.current?.style.setProperty("--p", String(next / (sectors.length - 1)));
-    if (window.matchMedia("(max-width: 900px)").matches) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById(`sector-${sectors[next].slug}`)?.scrollIntoView({
-        inline: "center",
-        block: "nearest",
-        behavior: reduce ? "auto" : "smooth",
-      });
-    }
     if (fromScroll || compact) return;
     const section = sectionRef.current;
     if (!section) return;
@@ -222,20 +212,10 @@ function BusinessUniverse() {
             visualRef.current?.style.setProperty("--rx", "8deg");
             visualRef.current?.style.setProperty("--ry", "-12deg");
           }}
-          onPointerDown={(event) => {
-            if (!compact) return;
-            swipeRef.current = event.clientX;
-          }}
-          onPointerUp={(event) => {
-            if (!compact || swipeRef.current == null) return;
-            const delta = event.clientX - swipeRef.current;
-            swipeRef.current = null;
-            if (delta < -48) select(indexRef.current + 1);
-            if (delta > 48) select(indexRef.current - 1);
-          }}
         >
           {sectors.map((sector, sectorIndex) => {
             if (!mounted.has(sectorIndex)) return null;
+            if (compact && sectorIndex !== index) return null;
             const state = sectorIndex === index ? "is-on" : sectorIndex === leave ? "is-leave" : "is-wait";
             return (
               <div className={`universe-frame ${state}`} key={sector.slug}>
@@ -255,32 +235,34 @@ function BusinessUniverse() {
 const record = [
   {
     key: "pipeline",
-    value: "280",
+    value: "2,800",
     unit: "m",
-    spoken: "280 metres",
+    spoken: "2,800 metres",
     name: "HDPE pipeline installed",
-    note: "Pipeline installation near NH9, Shiva Dhaba.",
+    note: "Installation of a 2,800-metre HDPE pipeline near NH9, at Shiva Dhaba.",
     delay: 0,
   },
   {
     key: "vehicles",
-    value: "05",
+    value: "15",
     name: "Waste collection vehicles",
-    note: "Vehicles deployed in Doom Kheda, Uttar Pradesh.",
+    note: "Deployed in Doom Kheda and nearby districts, Uttar Pradesh, supporting local waste collection operations.",
     delay: 160,
   },
   {
-    key: "documented",
-    value: "05",
-    name: "Projects documented",
-    note: "Five projects showcased across infrastructure, industrial construction, sanitation and waste management.",
+    key: "processing",
+    value: P.ghazipurTonnesPerDay,
+    unit: "TPD",
+    spoken: `${P.ghazipurTonnesPerDay} tonnes per day`,
+    name: "Waste processed per day",
+    note: "Waste segregation and processing near Ghazipur, undertaken in collaboration with a vendor.",
     delay: 240,
   },
   {
     key: "areas",
-    value: "03",
+    value: String(areasOfExecution.length).padStart(2, "0"),
     name: "Areas of execution",
-    note: "Infrastructure, industrial construction, and waste management.",
+    note: "Infrastructure, industrial construction and waste management, alongside municipal services, water, sanitation, electrical and IT and security works.",
     delay: 320,
   },
 ];
@@ -357,9 +339,94 @@ function AboutTeaser() {
       </div>
       <div>
         <p>
-          Infinity Enterprise India is being shaped across construction, electrical, IT and security, technology, manufacturing, waste management, sanitation, export, food processing and agri business. The range is wide. The standard is specific: publish the work when it is real.
+          Infinity Enterprise India is being shaped across construction, electrical, IT and security, technology, manufacturing, waste management, sanitation, export, food processing and agri business. We take on public and private work at scale, from kilometres of pipeline to district-wide waste operations, and we deliver it with our own teams, fleet and partners.
         </p>
         <ArrowLink href="#/about">About the enterprise</ArrowLink>
+      </div>
+    </section>
+  );
+}
+
+function ExecutionScale() {
+  return (
+    <section className="scale" id="execution-scale" aria-labelledby="scale-title">
+      <div className="scale-head">
+        <p className="kicker">Execution scale · Direct &amp; Joint Venture</p>
+        <h2 className="display" id="scale-title">
+          ₹50 Lakh – ₹5 Crore+
+        </h2>
+        <p className="lede">
+          Operating at the threshold between Class C and Class B contractor tiers, Infinity Enterprise combines the agility of a growing enterprise with the financial and technical strength required for mid-scale projects.
+        </p>
+      </div>
+      <div className="scale-cards">
+        <article>
+          <p className="scale-tag">Direct execution</p>
+          <h3>Up to ₹2 Crore</h3>
+          <p>Fully certified as a Class C Contractor for independent government and private tenders.</p>
+        </article>
+        <article>
+          <p className="scale-tag">Mid-tier &amp; JV projects</p>
+          <h3>₹2 Crore – ₹5 Crore+</h3>
+          <p>
+            Equipped with the machinery, technical staff, and bank solvency to execute larger packages through Joint Ventures (JV), consortiums, or back-to-back sub-contracting partnerships with Class A/B primes.
+          </p>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function AreasOfExecution() {
+  return (
+    <section className="areas" id="areas-of-execution" aria-labelledby="areas-title">
+      <div className="areas-head">
+        <p className="kicker">Areas of execution</p>
+        <h2 className="display" id="areas-title">
+          One contractor.
+          <span>Every stage of the site.</span>
+        </h2>
+        <p className="lede">
+          We take on infrastructure, industrial construction and waste management for government departments, municipal bodies and industrial clients, along with the services that run alongside them.
+        </p>
+      </div>
+      <ol className="areas-list">
+        {areasOfExecution.map((area, i) => (
+          <li key={area.name}>
+            <small>{String(i + 1).padStart(2, "0")}</small>
+            <strong>{area.name}</strong>
+            <span>{area.detail}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function TenderCta() {
+  return (
+    <section className="tender" aria-labelledby="tender-title">
+      <div>
+        <p className="kicker">Tenders &amp; projects</p>
+        <h2 className="display" id="tender-title">
+          Have a tender
+          <br />
+          or a site ready?
+        </h2>
+        <p className="lede">
+          Send us the tender reference or the scope of work. Our business development team will come back with a capability statement, references from past work and a clear view on delivery.
+        </p>
+      </div>
+      <div className="tender-actions">
+        <a className="arrow-link" href={tenderMail("Invitation to tender")}>
+          Invite us to tender <span aria-hidden="true">→</span>
+        </a>
+        <a className="arrow-link is-ghost" href={tenderMail("Request for capability statement")}>
+          Request a capability statement <span aria-hidden="true">→</span>
+        </a>
+        <a className="arrow-link is-ghost" href={tenderMail("Project enquiry")}>
+          Discuss a project <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   );
@@ -373,6 +440,9 @@ export default function Home() {
       <BusinessUniverse />
       <ProjectsShowcase />
       <Glance />
+      <AreasOfExecution />
+      <ExecutionScale />
+      <TenderCta />
       <AboutTeaser />
     </>
   );
